@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroTech | Smart Agriculture</title>
+  <meta name="description" content="AgroTech IoT live soil and environmental monitoring dashboard.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🌱</div>
+      <div>
+        <h2>AgroTech</h2>
+        <small>SMART AGRICULTURE</small>
+      </div>
+    </div>
+
+    <p class="nav-label">MENU</p>
+    <nav>
+      <a class="nav-link active" href="#dashboard">⌂ Dashboard</a>
+      <a class="nav-link" href="#sensors">⌁ Sensor Monitoring</a>
+      <a class="nav-link" href="#analytics">▥ Analytics</a>
+    </nav>
+
+    <div class="side-card">
+      <div class="side-icon">🌿</div>
+      <h3>Smart Growing</h3>
+      <p>Monitor your growing environment with real-time sensor data.</p>
+    </div>
+
+    <div class="sidebar-footer">
+      <span>●</span> IoT Monitoring System
+    </div>
+  </aside>
+
+  <main class="main" id="dashboard">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SMART AGRICULTURE PLATFORM</p>
+        <h1>Monitoring Dashboard</h1>
+      </div>
+
+      <div class="top-actions">
+        <span class="connection-pill">
+          <span id="connectionDot" class="dot"></span>
+          <span id="connectionText">Connecting...</span>
+        </span>
+
+        <div class="device-pill">
+          🌱 <span id="deviceStatus">Checking</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-tag">✦ LIVE SMART MONITORING</span>
+        <h2>Grow smarter.<br>Monitor better.</h2>
+        <p>Monitor soil and environmental conditions in real time with your IoT-powered system.</p>
+
+        <div class="hero-status">
+          <span class="dot"></span>
+          <span id="heroStatus">Waiting for device...</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="sun"></div>
+        <div class="plant">🌱</div>
+      </div>
+    </section>
+
+    <section class="section" id="sensors">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">REAL-TIME OVERVIEW</p>
+          <h2>Live Sensor Readings</h2>
+        </div>
+        <span class="live-tag">● LIVE DATA</span>
+      </div>
+
+      <div class="sensor-grid">
+
+        <article class="sensor-card">
+          <div class="sensor-top">
+            <div class="sensor-icon green">🌱</div>
+            <span>SOIL MOISTURE</span>
+          </div>
+          <div class="sensor-value">
+            <span id="soilMoisture">--</span><small>%</small>
+          </div>
+          <p id="soilStatus">Waiting for data</p>
+          <div class="progress-track">
+            <div class="progress-fill green-fill" id="moistureBar"></div>
+          </div>
+        </article>
+
+        <article class="sensor-card">
+          <div class="sensor-top">
+            <div class="sensor-icon orange">🌡️</div>
+            <span>AIR TEMPERATURE</span>
+          </div>
+          <div class="sensor-value">
+            <span id="airTemperature">--</span><small>°C</small>
+          </div>
+          <p>Ambient temperature</p>
+          <div class="progress-track">
+            <div class="progress-fill orange-fill" id="airTempBar"></div>
+          </div>
+        </article>
+
+        <article class="sensor-card">
+          <div class="sensor-top">
+            <div class="sensor-icon blue">☁</div>
+            <span>AIR HUMIDITY</span>
+          </div>
+          <div class="sensor-value">
+            <span id="airHumidity">--</span><small>%</small>
+          </div>
+          <p>Relative humidity</p>
+          <div class="progress-track">
+            <div class="progress-fill blue-fill" id="humidityBar"></div>
+          </div>
+        </article>
+
+        <article class="sensor-card">
+          <div class="sensor-top">
+            <div class="sensor-icon purple">🌡</div>
+            <span>SOIL TEMPERATURE</span>
+          </div>
+          <div class="sensor-value">
+            <span id="soilTemperature">--</span><small>°C</small>
+          </div>
+          <p>Soil temperature</p>
+          <div class="progress-track">
+            <div class="progress-fill purple-fill" id="soilTempBar"></div>
+          </div>
+        </article>
+
+        <article class="sensor-card">
+          <div class="sensor-top">
+            <div class="sensor-icon yellow">☀</div>
+            <span>LIGHT SENSOR</span>
+          </div>
+          <div class="sensor-value">
+            <span id="lightRaw">--</span>
+          </div>
+          <p>Raw light reading</p>
+          <div class="progress-track">
+            <div class="progress-fill yellow-fill" id="lightBar"></div>
+          </div>
+        </article>
+
+        <article class="sensor-card">
+          <div class="sensor-top">
+            <div class="sensor-icon cyan">💧</div>
+            <span>WATER SENSOR</span>
+          </div>
+          <div class="sensor-value">
+            <span id="waterRaw">--</span>
+          </div>
+          <p>Raw sensor reading</p>
+          <div class="progress-track">
+            <div class="progress-fill cyan-fill" id="waterBar"></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="analytics">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SMART AGRICULTURE ANALYTICS</p>
+          <h2>Live Sensor Analytics</h2>
+          <p class="section-sub">Latest sensor readings in this browser session</p>
+        </div>
+        <span class="live-tag">● LIVE</span>
+      </div>
+
+      <div class="chart-grid">
+        <article class="chart-card">
+          <h3>Soil Moisture</h3>
+          <p>Moisture trend (%)</p>
+          <div class="chart-container">
+            <canvas id="moistureChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Temperature</h3>
+          <p>Air temperature (°C)</p>
+          <div class="chart-container">
+            <canvas id="temperatureChart"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Air Humidity</h3>
+          <p>Humidity trend (%)</p>
+          <div class="chart-container">
+            <canvas id="humidityChart"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SYSTEM INFORMATION</p>
+          <h2>Device Overview</h2>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span>📡</span>
+          <div>
+            <p>Device connection</p>
+            <h3 id="deviceInfo">Checking...</h3>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span>🔥</span>
+          <div>
+            <p>Database</p>
+            <h3 id="databaseInfo">Connecting...</h3>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span>🕒</span>
+          <div>
+            <p>Last update</p>
+            <h3 id="lastUpdate">--</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>🌱 AgroTech — Smart Agriculture Monitoring</div>
+      <p>Powered by ESP32 & Firebase Realtime Database</p>
+    </footer>
+
+  </main>
+</div>
+
+<!-- Firebase SDK: Must load BEFORE script.js -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<!-- Dashboard Script -->
+<script src="script.js"></script>
+
+</body>
+</html>
